@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE glassfish-web-app PUBLIC "-//GlassFish.org//DTD GlassFish Application Server 3.1 Servlet 3.0//EN" 
+"http://glassfish.org/dtds/glassfish-web-app_3_0-1.dtd">
+<glassfish-web-app>
+    <context-root>/Proveedor_JPA_APP</context-root>
+    
+    <!-- Configuración de seguridad -->
+    <security-role-mapping>
+        <role-name>user</role-name>
+        <group-name>user</group-name>
+    </security-role-mapping>
+    
+    <!-- Configuración de sesión -->
+    <session-config>
+        <session-manager>
+            <manager-properties>
+                <property name="maxIdleBackupSeconds" value="180"/>
+            </manager-properties>
+            <store-properties>
+                <property name="directory" value="${com.sun.aas.instanceRoot}/session-store"/>
+            </store-properties>
+        </session-manager>
+    </session-config>
+    
+    <!-- Referencia al DataSource de PostgreSQL -->
+    <resource-ref>
+        <res-ref-name>jdbc/SaborPaisaDS</res-ref-name>
+        <jndi-name>jdbc/SaborPaisaDS</jndi-name>
+    </resource-ref>
+    
+    <!-- Class Loader -->
+    <class-loader delegate="true"/>
+    
+    <!-- JSP Configuration -->
+    <jsp-config>
+        <property name="keepgenerated" value="true">
+            <description>Keep generated Java files</description>
+        </property>
+    </jsp-config>
+</glassfish-web-app>
